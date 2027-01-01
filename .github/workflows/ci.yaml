@@ -19,13 +19,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # One runner per system in vira.hs build.systems.
         os:
           - ubuntu-latest
           - macos-latest
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: nixbuild/nix-quick-install-action@v33
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: nixbuild/nix-quick-install-action@1f095fee853b33114486cfdeae62fa099cda35a9 # v33
       - name: Run vira ci
         # --only-build builds the current system's outputs and skips the
         # cache/signoff stages, which need a writable token (unavailable on
