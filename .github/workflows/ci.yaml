@@ -24,7 +24,7 @@ jobs:
           - macos-latest
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: nixbuild/nix-quick-install-action@v33
       - name: Run vira ci
         # --only-build builds the current system's outputs and skips the
